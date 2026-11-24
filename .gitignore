@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# 학습자료 (GitHub 업로드 제외)
+data/
