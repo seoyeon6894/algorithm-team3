@@ -1,7 +1,16 @@
-"""직접 구현한 정확한 부분 문자열 검색 (겹치는 일치도 반환)."""
+"""직접 구현한 정확한 부분 문자열 검색 (겹치는 일치도 반환).
+
+비교 횟수 집계 기준 (네 알고리즘 공통):
+- 전처리와 탐색 단계의 비교를 모두 포함한다.
+- 문자 1개끼리 비교하면 1회로 센다.
+  (KMP의 LPS 구성, Boyer-Moore의 good-suffix 표 구성도 포함)
+- Rabin-Karp는 창(window)마다 하는 해시값 비교 1번도 1회로 센다.
+- 해시 계산(산술 연산)과 bad-character 표 구성(사전 기록)은
+  비교가 아니므로 세지 않는다.
+"""
 from typing import Callable
 
-SearchResult = tuple[list[int], int]  # 등장 위치, 문자 비교 횟수
+SearchResult = tuple[list[int], int]  # 등장 위치, 비교 횟수
 
 
 def brute_force(text: str, pattern: str) -> SearchResult:
@@ -21,7 +30,8 @@ def brute_force(text: str, pattern: str) -> SearchResult:
 
 
 def rabin_karp(text: str, pattern: str) -> SearchResult:
-    """Rolling hash 이후 해시가 일치하는 후보를 실제 문자로 검증."""
+    """Rolling hash 이후 해시가 일치하는 후보를 실제 문자로 검증.
+    비교 횟수 = 창마다 해시값 비교 1회 + 해시 일치 시 문자 검증 비교."""
     n, m = len(text), len(pattern)
     positions: list[int] = []
     comparisons = 0
@@ -34,6 +44,7 @@ def rabin_karp(text: str, pattern: str) -> SearchResult:
         pat_hash = (pat_hash * base + ord(pattern[j])) % mod
         win_hash = (win_hash * base + ord(text[j])) % mod
     for i in range(n - m + 1):
+        comparisons += 1  # 해시값 비교
         if win_hash == pat_hash:
             for j in range(m):
                 comparisons += 1
@@ -92,14 +103,52 @@ def kmp(text: str, pattern: str) -> SearchResult:
     return positions, comparisons
 
 
+def _good_suffix_table(pattern: str) -> tuple[list[int], int]:
+    """good-suffix 이동표와 구성 중 문자 비교 횟수.
+
+    good_shift[j] = pattern[j:] (길이 m-j인 접미부)가 일치한 뒤
+                    pattern[j-1]에서 불일치했을 때의 이동 거리.
+    good_shift[0] = 패턴 전체가 일치한 뒤의 이동 거리 (겹치는 일치 탐색용).
+    """
+    m = len(pattern)
+    comparisons = 0
+    good_shift = [0] * (m + 1)
+    border = [0] * (m + 1)  # border[i] = pattern[i:]의 가장 긴 경계가 시작하는 위치
+
+    # 경우 1: 일치한 접미부가 패턴 안 다른 곳에 (앞 글자가 다르게) 또 나오는 경우
+    i, j = m, m + 1
+    border[i] = j
+    while i > 0:
+        while j <= m:
+            comparisons += 1
+            if pattern[i - 1] == pattern[j - 1]:
+                break
+            if good_shift[j] == 0:
+                good_shift[j] = j - i
+            j = border[j]
+        i -= 1
+        j -= 1
+        border[i] = j
+
+    # 경우 2: 일치한 접미부의 일부만 패턴의 접두부와 같은 경우
+    j = border[0]
+    for i in range(m + 1):
+        if good_shift[i] == 0:
+            good_shift[i] = j
+        if i == j:
+            j = border[j]
+    return good_shift, comparisons
+
+
 def boyer_moore(text: str, pattern: str) -> SearchResult:
-    """Boyer-Moore의 bad-character heuristic 버전 (good-suffix는 미사용)."""
+    """Boyer-Moore: bad-character 규칙과 good-suffix 규칙 중 더 많이 이동하는 쪽을 택한다."""
     n, m = len(text), len(pattern)
     positions: list[int] = []
     comparisons = 0
     if not m or m > n:
         return positions, comparisons
-    last = {char: index for index, char in enumerate(pattern)}
+    last = {char: index for index, char in enumerate(pattern)}  # bad-character 표
+    good_shift, comparisons = _good_suffix_table(pattern)
     shift = 0
     while shift <= n - m:
         j = m - 1
@@ -110,13 +159,11 @@ def boyer_moore(text: str, pattern: str) -> SearchResult:
             j -= 1
         if j < 0:
             positions.append(shift)
-            # 일치 후에도 이동 거리를 정해야 겹치는 일치를 놓치지 않는다.
-            if shift + m < n:
-                shift += max(1, m - last.get(text[shift + m], -1))
-            else:
-                shift += 1
+            # 전체 일치 후에는 good-suffix 표로 이동해야 겹치는 일치를 놓치지 않는다.
+            shift += good_shift[0]
         else:
-            shift += max(1, j - last.get(text[shift + j], -1))
+            bad_char_shift = j - last.get(text[shift + j], -1)
+            shift += max(good_shift[j + 1], bad_char_shift)
     return positions, comparisons
 
 

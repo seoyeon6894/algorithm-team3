@@ -25,6 +25,33 @@ class AlgorithmTests(unittest.TestCase):
             pattern = "".join(random.choices(alphabet, k=m))
             self.check(text, pattern)
 
+    def test_random_repetitive(self):
+        """good-suffix 규칙이 자주 쓰이는 반복적인 문자열 (알파벳 2~3개, 긴 패턴)."""
+        random.seed(7)
+        for _ in range(3000):
+            alphabet = random.choice(["ab", "abc", "가나"])
+            n, m = random.randint(0, 120), random.randint(1, 20)
+            text = "".join(random.choices(alphabet, k=n))
+            pattern = "".join(random.choices(alphabet, k=m))
+            if random.random() < 0.5 and n >= m:  # 절반은 텍스트에 실제로 있는 패턴
+                start = random.randint(0, n - m)
+                pattern = text[start:start + m]
+            self.check(text, pattern)
+
+    def test_comparison_counting(self):
+        text, pattern = "abcdefgh" * 50, "zzzz"
+        n, m = len(text), len(pattern)
+        # Brute Force: 모든 창에서 첫 글자부터 불일치 → 정확히 n-m+1회
+        self.assertEqual(ALGORITHMS["Brute Force"](text, pattern)[1], n - m + 1)
+        # Rabin-Karp: 창마다 해시 비교 1회는 반드시 센다
+        self.assertGreaterEqual(ALGORITHMS["Rabin-Karp"](text, pattern)[1], n - m + 1)
+        # Boyer-Moore: 패턴 문자가 텍스트에 없으면 m칸씩 건너뜀 → 대략 n/m회 (+ 전처리)
+        bm = ALGORITHMS["Boyer-Moore"](text, pattern)[1]
+        self.assertLess(bm, n // m + 2 * m)
+        # good-suffix 표 구성 비교도 포함되는지 (전처리만으로도 비교가 생기는 패턴)
+        self.assertGreater(ALGORITHMS["Boyer-Moore"]("b", "a")[1], 0)
+        self.assertGreater(ALGORITHMS["Boyer-Moore"]("xyz", "aa")[1], 1)
+
     def check(self, text, pattern):
         expected = [] if not pattern else [i for i in range(len(text)-len(pattern)+1) if text[i:i+len(pattern)] == pattern]
         for name, fn in ALGORITHMS.items():
