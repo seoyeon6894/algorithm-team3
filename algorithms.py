@@ -173,3 +173,38 @@ ALGORITHMS: dict[str, Callable[[str, str], SearchResult]] = {
     "KMP": kmp,
     "Boyer-Moore": boyer_moore,
 }
+
+
+# ------------------------------------------------------------------ 자동 선택
+# 성능 실험(benchmark.py) 결과를 근거로 검색어에 맞는 알고리즘을 고른다.
+#  - 검색어 3자 이상: Boyer-Moore가 가장 빠름 (길수록 차이가 커짐)
+#  - 검색어 1~2자: KMP가 가장 빠름 (Boyer-Moore는 건너뛸 거리가 짧아 오히려 느림)
+#  - 같은 글자·묶음이 반복되는 검색어: KMP (Boyer-Moore는 겹친 일치마다 끝까지 비교해 크게 느려짐)
+SHORT_PATTERN_MAX = 2  # 이 길이 이하면 KMP
+
+
+def pattern_period(pattern: str) -> int:
+    """검색어의 가장 짧은 반복 주기. KMP의 LPS 표 마지막 값으로 구한다.
+    예: 'abab' → 2, 'aaaa' → 1, '알고리즘' → 4 (반복 없음)"""
+    m = len(pattern)
+    lps = [0] * m
+    j = 0
+    for i in range(1, m):
+        while j > 0 and pattern[i] != pattern[j]:
+            j = lps[j - 1]
+        if pattern[i] == pattern[j]:
+            j += 1
+            lps[i] = j
+    return m - lps[-1] if m else 0
+
+
+def choose_algorithm(pattern: str) -> tuple[str, str]:
+    """(선택한 알고리즘 이름, 선택 이유)를 반환."""
+    m = len(pattern)
+    if m <= SHORT_PATTERN_MAX:
+        return "KMP", f"검색어가 {m}자로 짧아 KMP가 가장 빠름"
+    period = pattern_period(pattern)
+    if period <= m // 2:
+        unit = pattern[:period]
+        return "KMP", f"검색어가 '{unit}'의 반복이라 Boyer-Moore가 느려질 수 있어 KMP 사용"
+    return "Boyer-Moore", f"검색어가 {m}자라 Boyer-Moore가 가장 빠름"

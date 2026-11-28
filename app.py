@@ -3,7 +3,7 @@
 
 기능
 1. PDF 및 코드 파일 등록/삭제
-2. Brute Force, Rabin-Karp, KMP, Boyer-Moore 검색
+2. 검색어에 맞춰 KMP / Boyer-Moore 중 빠른 알고리즘으로 자동 검색
 3. 개선된 100점 기준 우선순위 정렬
 4. 검색된 PDF 페이지 원본 미리보기
 5. 알고리즘 실행시간 및 문자 비교 횟수 비교
@@ -16,7 +16,7 @@ import pandas as pd
 import pymupdf
 import streamlit as st
 
-from algorithms import ALGORITHMS
+from algorithms import choose_algorithm
 from experiments import compare_all, run_search
 from pdf_reader import SUPPORTED, extract_document
 from ranking import merge_sort_results, priority_score
@@ -561,12 +561,6 @@ elif menu == "🔍 학습자료 검색":
             placeholder="예: 다익스트라, DFS, 정점",
         )
 
-        algorithm = st.selectbox(
-            "문자열 탐색 알고리즘",
-            options=list(ALGORITHMS.keys()),
-            index=0,
-        )
-
         submitted = st.form_submit_button(
             "🔍 검색하기",
             type="primary",
@@ -593,6 +587,10 @@ elif menu == "🔍 학습자료 검색":
             st.session_state.search_result = None
 
         else:
+
+            # 성능 실험 결과에 따라 검색어에 맞는 알고리즘을 자동으로 고른다
+            # (1~2자 또는 반복 검색어 → KMP, 그 외 → Boyer-Moore)
+            algorithm, _ = choose_algorithm(keyword.strip())
 
             ranked, metric = search_and_rank(
                 keyword.strip(),

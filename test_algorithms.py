@@ -1,6 +1,6 @@
 import random
 import unittest
-from algorithms import ALGORITHMS
+from algorithms import ALGORITHMS, choose_algorithm, pattern_period
 from ranking import merge_sort_results, priority_score
 from experiments import compare_all
 
@@ -51,6 +51,26 @@ class AlgorithmTests(unittest.TestCase):
         # good-suffix 표 구성 비교도 포함되는지 (전처리만으로도 비교가 생기는 패턴)
         self.assertGreater(ALGORITHMS["Boyer-Moore"]("b", "a")[1], 0)
         self.assertGreater(ALGORITHMS["Boyer-Moore"]("xyz", "aa")[1], 1)
+
+    def test_pattern_period(self):
+        cases = {"aaaa": 1, "abab": 2, "abcabc": 3, "abcab": 3, "알고리즘": 4, "a": 1, "ab": 2}
+        for pattern, period in cases.items():
+            with self.subTest(pattern=pattern):
+                self.assertEqual(pattern_period(pattern), period)
+
+    def test_choose_algorithm(self):
+        expected = {
+            "a": "KMP", "정렬": "KMP",              # 1~2자 → KMP
+            "====": "KMP", "abab": "KMP", "하하하하": "KMP",  # 반복 검색어 → KMP
+            "abcab": "Boyer-Moore",                 # 일부만 겹침 → 반복 아님
+            "퀵정렬": "Boyer-Moore", "알고리즘": "Boyer-Moore", "이진 탐색 트리": "Boyer-Moore",
+        }
+        for pattern, name in expected.items():
+            with self.subTest(pattern=pattern):
+                chosen, reason = choose_algorithm(pattern)
+                self.assertEqual(chosen, name)
+                self.assertIn(chosen, ALGORITHMS)
+                self.assertTrue(reason)
 
     def check(self, text, pattern):
         expected = [] if not pattern else [i for i in range(len(text)-len(pattern)+1) if text[i:i+len(pattern)] == pattern]
