@@ -1,0 +1,49 @@
+{
+  "status": "completed",
+  "created_at_utc": "20261129T065233_809661Z",
+  "parameters": {
+    "size": 10000000,
+    "min_size": 10000,
+    "keyword": "알고리즘",
+    "block_size": 1000,
+    "seed": 42,
+    "repeats": 5,
+    "out": "benchmark_results/large_n_10m_seed42",
+    "generate_only": false
+  },
+  "corpus_path": "/home/seoyoung/algorithm-team3/benchmark_results/large_n_10m_seed42/input/corpus.txt",
+  "corpus_sha256": "15f7c4f8a5d0b5eac8665c2d7f5e0811a23394c98d13e3379535d2f06f12db28",
+  "characters": 10000000,
+  "bytes": 23622282,
+  "python": "3.12.13 (main, Apr  7 2026, 14:46:03) [GCC 9.4.0]",
+  "platform": "Linux-6.18.5-cxdvirt-x86_64-with-glibc2.35",
+  "processor": "x86_64",
+  "git_commit": "2d0248eb2bc2a22e25fe02df8a45c68b418068fc",
+  "source_sha256": {
+    "large_n_experiment.py": "949e90048f1fd8b285cfc47d5ce5c52cb7e38358c9944483fc8fde5783180535",
+    "benchmark.py": "0607f4444dc437a61a52de933777f4c092b7c9605b9d77bdf5d8549f7e0142c1",
+    "algorithms.py": "28db70d8d1ef3a2ea28a0024de0b6079ea62d86ac9fc429a9ef750d1766ec176",
+    "pdf_reader.py": "808553701d8d628e77b71321203a4197e2ef9bde8768cc3d99b395f70b346a86"
+  },
+  "packages": {
+    "PyMuPDF": "1.28.2",
+    "matplotlib": "3.11.2"
+  },
+  "measurement": "existing benchmark.experiment_a / measure; one warmup; median of repeats",
+  "synthetic": true,
+  "finished_at_utc": "2026-11-29T06:53:13.485767+00:00",
+  "measured_sizes": [
+    10000,
+    20000,
+    40000,
+    80000,
+    160000,
+    320000,
+    640000,
+    1280000,
+    2560000,
+    5120000,
+    10000000
+  ],
+  "all_correct": true
+}

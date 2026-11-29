@@ -55,6 +55,10 @@ python -m streamlit run app.py
 
 ## 알고리즘 성능 실험 (benchmark.py)
 
+1,000만 자 합성 데이터로 실험 A를 실행하고 이론적 증가율과 비교하려면
+[대규모 입력 실험 가이드](experiments/large_n/README.md)를 참고하세요.
+`python -u large_n_experiment.py`로 데이터 생성부터 측정·증가율 그래프 생성까지 실행할 수 있습니다.
+
 실제 학습자료로 4개 알고리즘(Brute Force, Rabin-Karp, KMP, Boyer-Moore)을 세 가지 조건에서 비교합니다.
 각 실험은 **변수 하나만 바꾸고 나머지는 고정**합니다.
 

@@ -1,0 +1,55 @@
+{
+  "verified_at_utc": "2026-11-29T07:15:47.118229+00:00",
+  "runs": {
+    "large_n_smoke": {
+      "conditions": 20,
+      "all_correct": true,
+      "character_count": 100000,
+      "corpus_sha256_verified": true,
+      "source_sha256_verified": true,
+      "occurrence_density_verified": true,
+      "files_sha256": {
+        "experiment_A_data_size.csv": "c62d4d53eaa51f1639df503539d650de947c7fb72e5b95ed6d926f2e18d48536",
+        "experiment_A_data_size.png": "c925658103661079d9d39f44758a7a29e0bb75cbf78640ee591ab5a7a9431dfe",
+        "input/corpus.txt": "572169e4b04dbbc3fb226aafe24cfd4f95c58ed876a97c75d0b8a6f9d310bd19",
+        "metadata.json": "4a63a029c4e9b8630eedc0e2e32fd23775e3df3180e0996bda17e55e9c1ac6e0",
+        "scaling.csv": "97a803278c2737711970574ba85da1bb5a67d0093e7ad85a85351dbe9a72178a",
+        "scaling.png": "fe19eb8dd6fe7335dc0c182d371f2100132cf33387935081dbc55f4eecd4a073"
+      }
+    },
+    "large_n_10m_seed42": {
+      "conditions": 44,
+      "all_correct": true,
+      "character_count": 10000000,
+      "corpus_sha256_verified": true,
+      "source_sha256_verified": true,
+      "occurrence_density_verified": true,
+      "files_sha256": {
+        "experiment_A_data_size.csv": "651125eaf60477672759a6a14430edc6db2f1431b7a3b441066eae9bf5d57980",
+        "experiment_A_data_size.png": "f3d85741fba2514b8f52122eea99f5b4f85fe7d7329f153081bbd9e16ce73e19",
+        "input/corpus.txt": "15f7c4f8a5d0b5eac8665c2d7f5e0811a23394c98d13e3379535d2f06f12db28",
+        "metadata.json": "a2fa7a06f99ec7e51ed09dfe0269f9422552014971fbc11e3ee03ad5071615e5",
+        "scaling.csv": "973f7fb8110f836197572f4bb18c4907586132a48b12f6e5909359d882feda73",
+        "scaling.png": "84c320bda1cffb877dcf5607e3d44bc4612d70c0388ee5f858f89e74e8bfc5e6"
+      }
+    }
+  },
+  "hardware_queried_at_verification_not_during_benchmark": {
+    "cpu": [
+      {
+        "field": "Architecture:",
+        "data": "x86_64"
+      },
+      {
+        "field": "CPU(s):",
+        "data": "32"
+      },
+      {
+        "field": "Model name:",
+        "data": "Intel(R) Core(TM) i9-14900KF"
+      }
+    ],
+    "mem_total_kib": "57360132"
+  },
+  "unit_tests_exit_code": 0
+}

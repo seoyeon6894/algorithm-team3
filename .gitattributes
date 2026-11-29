@@ -1,0 +1,4 @@
+# 합성 입력은 긴 한 줄이므로 diff 대신 파일 변경 여부만 표시한다.
+benchmark_results/*/input/corpus.txt -text -diff
+# Python csv가 생성한 CRLF와 BOM을 보존해 기록된 SHA-256을 유지한다.
+benchmark_results/*/*.csv -text whitespace=trailing-space,space-before-tab,cr-at-eol

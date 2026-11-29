@@ -1,0 +1,21 @@
+Validation UTC: 2026-11-29T07:15:47.118229+00:00
+Command: python -m unittest -v
+
+test_choose_algorithm (test_algorithms.AlgorithmTests.test_choose_algorithm) ... ok
+test_compare (test_algorithms.AlgorithmTests.test_compare) ... ok
+test_comparison_counting (test_algorithms.AlgorithmTests.test_comparison_counting) ... ok
+test_examples (test_algorithms.AlgorithmTests.test_examples) ... ok
+test_merge (test_algorithms.AlgorithmTests.test_merge) ... ok
+test_pattern_period (test_algorithms.AlgorithmTests.test_pattern_period) ... ok
+test_random (test_algorithms.AlgorithmTests.test_random) ... ok
+test_random_repetitive (test_algorithms.AlgorithmTests.test_random_repetitive)
+good-suffix 규칙이 자주 쓰이는 반복적인 문자열 (알파벳 2~3개, 긴 패턴). ... ok
+test_invalid_parameters (test_large_n_experiment.LargeNExperimentTests.test_invalid_parameters) ... ok
+test_partial_block_and_existing_file (test_large_n_experiment.LargeNExperimentTests.test_partial_block_and_existing_file) ... ok
+test_reproducible_exact_length_and_density (test_large_n_experiment.LargeNExperimentTests.test_reproducible_exact_length_and_density) ... ok
+test_scaling_uses_actual_n_ratio (test_large_n_experiment.LargeNExperimentTests.test_scaling_uses_actual_n_ratio) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.196s
+
+OK
